@@ -78,31 +78,25 @@ export function App() {
               {/* Groom's Family */}
               <div className="bg-black/25 p-5 rounded-2xl border border-amber-400/20 text-left">
                 <span className="inline-block bg-amber-400/20 text-yellow-300 px-3 py-0.5 rounded-full text-xs font-serif font-bold mb-2">
-                  அவ்வண்ணமே கோரும்
-                </span>
-                <p className="text-base font-bold text-white">G. ஆறுமுகம்</p>
-                <p className="text-base font-bold text-white">A. ஆனந்தலெட்சுமி</p>
-                <p className="text-amber-100/80 text-xs mt-2">
-                  1, சாமியார் தெரு, மேட்டுத்தெரு, ராஜலெட்சுமி நகர், திண்டுக்கல்.
-                </p>
-                <a href="tel:6382079644" className="text-yellow-300 font-bold mt-2 text-xs inline-block hover:underline">
-                  📞 Cell: 63820 79644
-                </a>
-              </div>
-
-              {/* Loved Ones */}
-              <div className="bg-black/25 p-5 rounded-2xl border border-amber-400/20 text-left">
-                <span className="inline-block bg-amber-400/20 text-yellow-300 px-3 py-0.5 rounded-full text-xs font-serif font-bold mb-2">
-                  தங்களன்புள்ள
+                  மணமகன் பெற்றோர்
                 </span>
                 <p className="text-base font-bold text-white">M. சரவணன்</p>
                 <p className="text-base font-bold text-white">S. மோகனா</p>
                 <p className="text-amber-100/80 text-xs mt-2">
                   EB காலனி, திண்டுக்கல்.
                 </p>
-                <a href="tel:9080277957" className="text-yellow-300 font-bold mt-2 text-xs inline-block hover:underline">
-                  📞 Cell: 90802 77957
-                </a>
+              </div>
+
+              {/* Bride's Family */}
+              <div className="bg-black/25 p-5 rounded-2xl border border-amber-400/20 text-left">
+                <span className="inline-block bg-amber-400/20 text-yellow-300 px-3 py-0.5 rounded-full text-xs font-serif font-bold mb-2">
+                  மணமகள் பெற்றோர்
+                </span>
+                <p className="text-base font-bold text-white">G. ஆறுமுகம்</p>
+                <p className="text-base font-bold text-white">A. ஆனந்தலெட்சுமி</p>
+                <p className="text-amber-100/80 text-xs mt-2">
+                  1, சாமியார் தெரு, மேட்டுத்தெரு, ராஜலெட்சுமி நகர், திண்டுக்கல்.
+                </p>
               </div>
             </div>
 

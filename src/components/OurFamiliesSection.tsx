@@ -96,10 +96,10 @@ export const OurFamiliesSection: React.FC = () => {
                 Daughter of
               </p>
               <p className="font-semibold text-white text-sm sm:text-base drop-shadow-[0_3px_8px_rgba(0,0,0,1)]">
-                Mr. M. Saravanan & Mrs. S. Mohana
+                Mr. G. Arumugam & Mrs. A. Anandhalakshmi
               </p>
               <p className="text-[11px] text-[#F3E5AB] font-tamil font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,1)]">
-                (M. சரவணன் & S. மோகனா குடும்பத்தினர் • திண்டுக்கல்)
+                (G. ஆறுமுகம் & A. ஆனந்தலெட்சுமி குடும்பத்தினர் • திண்டுக்கல்)
               </p>
             </div>
           </div>

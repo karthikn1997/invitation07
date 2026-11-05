@@ -91,7 +91,7 @@ export const CoupleSection: React.FC = () => {
                   அவ்வண்ணமே கோரும்:
                 </p>
                 <p className="font-semibold text-stone-900 text-xs">
-                  G. ஆறுமுகம் & A. ஆனந்தலெட்சுமி குடும்பத்தினர்
+                  M. சரவணன் & S. மோகனா, G. ஆறுமுகம் & A. ஆனந்தலெட்சுமி குடும்பத்தினர்
                 </p>
                 <p className="text-[11px] text-stone-600 mt-0.5">
                   📞 63820 79644 / 90802 77957
