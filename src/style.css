@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@theme {
+  --font-editorial: "Cormorant Garamond", "Playfair Display", serif;
+  --font-royal: "Cinzel Decorative", cursive, serif;
+  --font-serif-royal: "Cinzel", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-tamil: "Mukta Malar", sans-serif;
+  --font-sans: "Outfit", sans-serif;
+
+  --color-maroon-950: #300303;
+  --color-maroon-900: #4a0404;
+  --color-maroon-800: #6b0e0e;
+  --color-maroon-700: #800020;
+  --color-maroon-600: #991b1b;
+  --color-wine-900: #4a121a;
+  --color-wine-800: #5c1822;
+  --color-gold-300: #fde047;
+  --color-gold-400: #e5c158;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b89025;
+  --color-gold-700: #946f14;
+  --color-haldi-500: #eab308;
+  --color-kumkum-600: #dc2626;
+  --color-silk-cream: #fffdf7;
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.8)) drop-shadow(0 0 24px rgba(220, 38, 38, 0.6));
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(0.96) translateY(-1px) skewX(1deg);
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.6)) drop-shadow(0 0 16px rgba(220, 38, 38, 0.4));
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), inset 0 0 15px rgba(212, 175, 55, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.7), inset 0 0 25px rgba(212, 175, 55, 0.4);
+  }
+}
+
+/* Door Entrance Initial Zoom */
+@keyframes doorEntranceZoom {
+  0% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Mandapam Forward Glide Zoom In - Exact target framing */
+@keyframes mandapamSlowZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.18);
+  }
+}
+
+/* Letter by letter reveal animation */
+@keyframes letterFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.92);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Sacred Temple Smoke / Mist Drift */
+@keyframes smokeFloat {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-16px) scale(1.08) rotate(1deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 0.45;
+  }
+}
+
+.animate-smoke {
+  animation: smokeFloat 9s ease-in-out infinite alternate;
+}
+
+.animate-door-entrance {
+  animation: doorEntranceZoom 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-mandapam-zoom {
+  transform-origin: 50% 60%;
+  animation: mandapamSlowZoom 3.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: letterFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-flame {
+  animation: flicker 1.8s infinite ease-in-out;
+}
+
+.animate-float {
+  animation: floatGentle 4s infinite ease-in-out;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+/* 3D Royal Palace Door Animations & Walk-Through Forward Zoom */
+.door-walkthrough {
+  transform: scale(1.48) translateZ(80px);
+  transition: transform 1.9s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.5s ease-out 1.4s;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.door-panel-left {
+  transform-origin: left center;
+  transition: transform 1.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.9s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.door-panel-left.door-open {
+  transform: rotateY(-125deg) scale(1.04);
+  box-shadow: -45px 0 65px rgba(0, 0, 0, 0.95);
+}
+
+.door-panel-right {
+  transform-origin: right center;
+  transition: transform 1.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.9s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.door-panel-right.door-open {
+  transform: rotateY(125deg) scale(1.04);
+  box-shadow: 45px 0 65px rgba(0, 0, 0, 0.95);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFDF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B89025;
+}
