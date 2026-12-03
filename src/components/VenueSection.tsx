@@ -5,11 +5,11 @@ import { MapPin, Navigation, CalendarPlus, Copy, Check, Phone } from 'lucide-rea
 export const VenueSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
 
-  const venueTitleTamil = 'தரகுமண்டி குமாஸ்தாக்கள் திருமண மண்டபம்';
-  const venueTitleEng = 'Tharagumandi Kumasthakkal Wedding Mahal';
-  const venueAddressTamil = 'நந்தவனரோடு, திண்டுக்கல், தமிழ்நாடு.';
-  const venueAddressEng = 'Nandhavana Road, Dindigul, Tamil Nadu.';
-  const googleMapsUrl = 'https://maps.google.com/?q=Tharagumandi+Kumasthakkal+Wedding+Mahal+Dindigul';
+  const venueTitleTamil = 'ஸ்ரீ லக்ஷ்மி திருமண மண்டபம்';
+  const venueTitleEng = 'Sri Lakshmi Thirumana Mandapam';
+  const venueAddressTamil = '123, அண்ணா சாலை, திண்டுக்கல், தமிழ்நாடு.';
+  const venueAddressEng = '123, Anna Salai, Dindigul, Tamil Nadu.';
+  const googleMapsUrl = 'https://maps.google.com/?q=Dindigul';
 
   const copyAddress = () => {
     navigator.clipboard.writeText(`${venueTitleTamil} (${venueTitleEng})\n${venueAddressTamil}\nதொடர்புக்கு: 63820 79644 / 90802 77957`);
@@ -20,7 +20,7 @@ export const VenueSection: React.FC = () => {
   const addToGoogleCalendar = () => {
     const title = encodeURIComponent('S. Manikandan Weds A. Dharsana - Wedding Reception (திருமண வரவேற்பு)');
     const details = encodeURIComponent(
-      'S. Manikandan B.Sc., MBA., Weds A. Dharsana B.Tech., (CSBS)\nTiming: 6.00 pm Onwards\nVenue: Tharagumandi Kumasthakkal Wedding Mahal, Nandhavana Road, Dindigul.\nContacts: 63820 79644 / 90802 77957'
+      'S. Manikandan B.Sc., MBA., Weds A. Dharsana B.Tech., (CSBS)\nTiming: 6.00 pm Onwards\nVenue: Sri Lakshmi Thirumana Mandapam, 123, Anna Salai, Dindigul.\nContacts: 63820 79644 / 90802 77957'
     );
     const location = encodeURIComponent(`${venueTitleEng}, ${venueAddressEng}`);
     // 20261120T123000Z to 20261120T163000Z (6:00 PM to 10:00 PM IST)

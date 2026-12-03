@@ -1,189 +1,174 @@
 @import "tailwindcss";
 
 @theme {
-  --font-editorial: "Cormorant Garamond", "Playfair Display", serif;
-  --font-royal: "Cinzel Decorative", cursive, serif;
-  --font-serif-royal: "Cinzel", serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-script: "Great Vibes", cursive;
-  --font-tamil: "Mukta Malar", sans-serif;
-  --font-sans: "Outfit", sans-serif;
-
-  --color-maroon-950: #300303;
-  --color-maroon-900: #4a0404;
-  --color-maroon-800: #6b0e0e;
-  --color-maroon-700: #800020;
-  --color-maroon-600: #991b1b;
-  --color-wine-900: #4a121a;
-  --color-wine-800: #5c1822;
-  --color-gold-300: #fde047;
-  --color-gold-400: #e5c158;
-  --color-gold-500: #d4af37;
-  --color-gold-600: #b89025;
-  --color-gold-700: #946f14;
-  --color-haldi-500: #eab308;
-  --color-kumkum-600: #dc2626;
-  --color-silk-cream: #fffdf7;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-tamil: "Noto Serif Tamil", "Plus Jakarta Sans", serif;
 }
 
-@keyframes flicker {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.8)) drop-shadow(0 0 24px rgba(220, 38, 38, 0.6));
+@layer base {
+  html {
+    background-color: #faf5ea;
+    color: #3a0a13;
+    font-family: var(--font-sans);
+    overflow-x: clip;
   }
-  50% {
-    opacity: 0.85;
-    transform: scale(0.96) translateY(-1px) skewX(1deg);
-    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.6)) drop-shadow(0 0 16px rgba(220, 38, 38, 0.4));
+
+  body {
+    overflow-x: clip;
   }
 }
 
-@keyframes floatGentle {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+/* Continuous Diagonal Kanchipuram Wine-Red & Burgundy Silk */
+.kanchipuram-silk-wave {
+  background-color: #2b0610;
+  background-image:
+    radial-gradient(ellipse at 25% 20%, rgba(145, 28, 53, 0.72) 0%, transparent 55%),
+    radial-gradient(ellipse at 78% 75%, rgba(182, 132, 62, 0.24) 0%, transparent 52%),
+    linear-gradient(
+      128deg,
+      #1f040b 0%,
+      #5b1022 22%,
+      #360814 40%,
+      #74172d 58%,
+      #2b0610 76%,
+      #540f20 100%
+    ),
+    repeating-linear-gradient(
+      38deg,
+      rgba(229, 197, 123, 0.045) 0px,
+      rgba(229, 197, 123, 0.045) 1px,
+      transparent 1px,
+      transparent 6px
+    );
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), inset 0 0 15px rgba(212, 175, 55, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 35px rgba(212, 175, 55, 0.7), inset 0 0 25px rgba(212, 175, 55, 0.4);
-  }
-}
-
-/* Door Entrance Initial Zoom */
-@keyframes doorEntranceZoom {
-  0% {
-    transform: scale(1.12);
-  }
+@keyframes diagonalWaveDrift {
+  0%,
   100% {
-    transform: scale(1);
+    transform: translate3d(0%, 0%, 0) rotate(0deg) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-1.5%, 1.2%, 0) rotate(-0.6deg) scale(1.07);
   }
 }
 
-/* Mandapam Forward Glide Zoom In - Exact target framing */
-@keyframes mandapamSlowZoom {
-  0% {
-    transform: scale(1);
-  }
+.silk-wave-drift {
+  animation: diagonalWaveDrift 10s ease-in-out infinite;
+}
+
+/* Gentle breeze ripple across silk */
+@keyframes silkBreeze {
+  0%,
   100% {
-    transform: scale(1.18);
+    transform: scale(1.03) translate3d(0, 0, 0) skewY(0deg);
+  }
+  50% {
+    transform: scale(1.05) translate3d(-0.6%, 0.4%, 0) skewY(0.5deg);
   }
 }
 
-/* Letter by letter reveal animation */
-@keyframes letterFadeIn {
+.silk-breeze {
+  animation: silkBreeze 8s ease-in-out infinite;
+}
+
+/* Golden light sweep across silk */
+@keyframes zariLightSweep {
   0% {
+    transform: translateX(-120%) skewX(-18deg);
     opacity: 0;
-    transform: translateY(22px) scale(0.92);
-    filter: blur(4px);
+  }
+  20% {
+    opacity: 0.42;
+  }
+  55% {
+    opacity: 0.25;
   }
   100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+    transform: translateX(160%) skewX(-18deg);
+    opacity: 0;
   }
 }
 
-/* Sacred Temple Smoke / Mist Drift */
-@keyframes smokeFloat {
+.zari-light-sweep {
+  animation: zariLightSweep 7s ease-in-out infinite;
+}
+
+/* Antique Gold Foil Text */
+.antique-gold-text {
+  background: linear-gradient(
+    115deg,
+    #8b6538 0%,
+    #d4af63 28%,
+    #f7e6b5 52%,
+    #d4af63 74%,
+    #8b6538 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldFoilFlow 6s linear infinite;
+}
+
+@keyframes goldFoilFlow {
   0% {
-    transform: translateY(0) scale(1) rotate(0deg);
-    opacity: 0.45;
-  }
-  50% {
-    transform: translateY(-16px) scale(1.08) rotate(1deg);
-    opacity: 0.7;
+    background-position: 0% center;
   }
   100% {
-    transform: translateY(0) scale(1) rotate(0deg);
-    opacity: 0.45;
+    background-position: 220% center;
   }
 }
 
-.animate-smoke {
-  animation: smokeFloat 9s ease-in-out infinite alternate;
+/* Shimmer CTA */
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
 }
 
-.animate-door-entrance {
-  animation: doorEntranceZoom 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.42),
+    transparent
+  );
+  animation: shimmerSweep 3s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.animate-mandapam-zoom {
-  transform-origin: 50% 60%;
-  animation: mandapamSlowZoom 3.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes shimmerSweep {
+  0%,
+  40% {
+    transform: translateX(-100%);
+  }
+  75%,
+  100% {
+    transform: translateX(100%);
+  }
 }
 
-.animate-letter {
-  display: inline-block;
-  opacity: 0;
-  animation: letterFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* Subtle Temple Zari Border */
+.zari-border-top {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #d4af63 0px,
+    #d4af63 8px,
+    transparent 8px,
+    transparent 14px
+  );
 }
 
-.animate-flame {
-  animation: flicker 1.8s infinite ease-in-out;
-}
-
-.animate-float {
-  animation: floatGentle 4s infinite ease-in-out;
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 3s infinite ease-in-out;
-}
-
-/* 3D Royal Palace Door Animations & Walk-Through Forward Zoom */
-.door-walkthrough {
-  transform: scale(1.48) translateZ(80px);
-  transition: transform 1.9s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.5s ease-out 1.4s;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.door-panel-left {
-  transform-origin: left center;
-  transition: transform 1.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.9s ease;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.door-panel-left.door-open {
-  transform: rotateY(-125deg) scale(1.04);
-  box-shadow: -45px 0 65px rgba(0, 0, 0, 0.95);
-}
-
-.door-panel-right {
-  transform-origin: right center;
-  transition: transform 1.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.9s ease;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.door-panel-right.door-open {
-  transform: rotateY(125deg) scale(1.04);
-  box-shadow: 45px 0 65px rgba(0, 0, 0, 0.95);
-}
-
-.font-editorial {
-  font-family: var(--font-editorial);
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #FFFDF7;
-}
-::-webkit-scrollbar-thumb {
-  background: #D4AF37;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #B89025;
+@media (prefers-reduced-motion: reduce) {
+  .silk-breeze,
+  .zari-light-sweep,
+  .antique-gold-text,
+  .shimmer-btn::after {
+    animation: none;
+  }
 }
